@@ -1,0 +1,227 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Xiaomi 11 Lite 5G NE (lisa)
+ *
+ * Built on Qualcomm's Yupik IDP board and redwood's 6.18 platform bringup,
+ * with lisa-specific panels, peripherals, and board IDs.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "yupik-idp.dtsi"
+#include "display/redwood-sde-pinctrl.dtsi"
+#include "display/redwood-sde.dtsi"
+#include "display/lisa-sde-display.dtsi"
+#include <dt-bindings/clock/qcom,gpucc-sc7280.h>
+#include <dt-bindings/clock/qcom,aop-qmp.h>
+#include "gpu/yupik-gpu.dtsi"
+#include "gpu/yupik-gpu-pwrlevels.dtsi"
+#include "lisa-pinctrl.dtsi"
+#include "lisa-touch.dtsi"
+#include "lisa-touchfeature.dtsi"
+#include "redwood-wlan.dtsi"
+#include "redwood-ipa.dtsi"
+#include "redwood-fastrpc.dtsi"
+#include "redwood-video.dtsi"
+#include "redwood-bt.dtsi"
+#include "lisa-fingerprint.dtsi"
+#include "lisa-haptics.dtsi"
+#include "lisa-ir.dtsi"
+#include "lisa-nfc.dtsi"
+#include "redwood-crypto.dtsi"
+#include "redwood-thermal.dtsi"
+#include "redwood-audio/yupik-audio.dtsi"
+#include "lisa-audio/lisa-audio-overlay.dtsi"
+
+&pmk8350_vadc {
+	/delete-node/ pm7325b_batt_therm;
+};
+
+/ {
+	model = "Xiaomi 11 Lite 5G NE (lisa, SM7325)";
+	compatible = "xiaomi,lisa", "qcom,yupik-idp", "qcom,yupik", "qcom,idp";
+	qcom,msm-id = <475 0x10000>;
+	qcom,board-id = <0x1000B 0>;
+	xiaomi,board-id = <0xA 0>;
+};
+
+&pm8350c_rgb {
+	status = "disabled";
+};
+
+&sde_dp {
+	status = "disabled";
+};
+
+&qcom_msmhdcp {
+	status = "disabled";
+};
+
+&reserved_memory {
+	ramoops@b0000000 {
+		compatible = "ramoops";
+		reg = <0x0 0xb0000000 0x0 0x400000>;
+		record-size = <0x40000>;
+		console-size = <0x100000>;
+		pmsg-size = <0x100000>;
+		mem-type = <2>;
+	};
+};
+
+&{/soc/qcom_ramoops} {
+	status = "disabled";
+};
+
+&{/soc/qcom,trustedvm@d0800000} {
+	status = "disabled";
+};
+
+&{/soc/qcom,guestvm_loader} {
+	status = "disabled";
+};
+
+&{/soc/qcom,svm_neuron_block} {
+	status = "disabled";
+};
+
+&{/soc/qrtr-haven} {
+	status = "disabled";
+};
+
+&{/soc/mem_dump} {
+	status = "disabled";
+};
+
+&{/reserved-memory/pil_trustedvm_region@d0800000} {
+	status = "disabled";
+};
+
+&{/reserved-memory/neuron_block@0} {
+	status = "disabled";
+};
+
+&{/reserved-memory/neuron_block@1} {
+	status = "disabled";
+};
+
+&{/reserved-memory/qrtr-shmem} {
+	status = "disabled";
+};
+
+&{/reserved-memory/dump_mem_region} {
+	status = "disabled";
+};
+
+&{/reserved-memory/ramoops-region} {
+	status = "disabled";
+};
+
+&slim_msm {
+	status = "okay";
+
+	ngd@1 {
+		reg = <1>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		btfmslim_codec: btfmslim-driver {
+			compatible = "slim217,221";
+			reg = <1 0>;
+		};
+	};
+};
+
+&{/soc/qcom,cpucp_log@18509C00} {
+	status = "disabled";
+};
+
+&{/soc/iommu_test_device} {
+	status = "disabled";
+};
+
+&xbl_aop_mem {
+	reg = <0x0 0x80600000 0x0 0x260000>;
+};
+
+&pil_adsp_mem {
+	reg = <0x0 0x86700000 0x0 0x4000000>;
+};
+
+&pil_cdsp_mem {
+	reg = <0x0 0x9c700000 0x0 0x1e00000>;
+};
+
+&removed_mem {
+	reg = <0x0 0xc0000000 0x0 0x6800000>;
+};
+
+&reserved_memory {
+	pil_venus_mem: cvp@8b200000 {
+		no-map;
+		reg = <0x0 0x8b200000 0x0 0x500000>;
+	};
+};
+
+&pmr735a_1 {
+	status = "disabled";
+};
+
+&pmr735a_temp_alarm {
+	status = "disabled";
+};
+
+&sdhc_1 {
+	status = "disabled";
+};
+
+&{/soc/qcom,qupv3_0_geni_se@9c0000/i2c@984000/nq@64} {
+	status = "disabled";
+};
+
+&qupv3_se5_2uart {
+	status = "disabled";
+};
+
+&disp_rsc_drv0 {
+	sde_rsc_rpmh {
+		compatible = "qcom,sde-rsc-rpmh";
+		cell-index = <0>;
+	};
+};
+
+&battery_charger {
+	qcom,xiaomi-battery-props;
+	qcom,wireless-charging-not-supported;
+	qcom,display-panels = <&dsi_k9d_36_02_0a_dsc_cmd &dsi_k9d_42_0d_0b_dsc_cmd>;
+	qcom,thermal-mitigation = <10000000 9500000 9000000 8500000 8000000
+				   7500000 7000000 6500000 6000000 5500000
+				   5000000 4500000 4000000 3500000 3000000
+				   2500000 2000000 1500000 1000000 500000>;
+};
+
+&soc {
+	pmic-pon-log {
+		compatible = "qcom,pmic-pon-log";
+		nvmem = <&pmk8350_sdam_5>;
+		nvmem-names = "pon_log";
+	};
+
+	gpio_keys {
+		compatible = "gpio-keys";
+		label = "gpio-keys";
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&key_vol_up_default>;
+
+		vol_up {
+			label = "volume_up";
+			gpios = <&pm7325_gpios 6 GPIO_ACTIVE_LOW>;
+			linux,input-type = <1>;
+			linux,code = <KEY_VOLUMEUP>;
+			gpio-key,wakeup;
+			debounce-interval = <15>;
+			linux,can-disable;
+		};
+	};
+};
