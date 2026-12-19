@@ -47,18 +47,6 @@
 	xiaomi,board-id = <0xA 0>;
 };
 
-&pm8350c_rgb {
-	status = "disabled";
-};
-
-&sde_dp {
-	status = "disabled";
-};
-
-&qcom_msmhdcp {
-	status = "disabled";
-};
-
 &reserved_memory {
 	ramoops@b0000000 {
 		compatible = "ramoops";

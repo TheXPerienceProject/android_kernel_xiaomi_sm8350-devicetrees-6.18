@@ -58,12 +58,10 @@
 	qcom,uart-audio-sw-gpio = <&sbu_uart_en>;
 	asoc-codec = <&stub_codec>, <&bolero>,
 		     <&wcd938x_codec>, <&swr_haptics>,
-		     <&wsa883x_0222>,
-		     <&ext_disp_audio_codec>;
+		     <&wsa883x_0222>;
 	asoc-codec-names = "msm-stub-codec.1", "bolero_codec",
 			   "wcd938x_codec", "swr-haptics",
-			   "wsa-codec2",
-			   "msm-ext-disp-audio-codec-rx";
+			   "wsa-codec2";
 	qcom,msm_audio_ssr_devs = <&audio_apr>, <&q6core>, <&lpi_tlmm>,
 				  <&bolero>;
 };
@@ -101,7 +99,7 @@
 	cdc_pri_tdm_gpios: pri_tdm_pinctrl {
 		compatible = "qcom,msm-cdc-pinctrl";
 		pinctrl-names = "aud_active", "aud_sleep";
-		pinctrl-0 = <&pri_tdm_clk_low_active &pri_tdm_sync_active
+		pinctrl-0 = <&pri_tdm_clk_active &pri_tdm_sync_active
 			&pri_tdm_din_active &pri_tdm_dout_active>;
 		pinctrl-1 = <&pri_tdm_clk_sleep &pri_tdm_sync_sleep
 			&pri_tdm_din_sleep &pri_tdm_dout_sleep>;
