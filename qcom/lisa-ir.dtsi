@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Xiaomi 11 Lite 5G NE (lisa) IR blaster on SE15 SPI.
+ */
+
+&qupv3_se15_spi {
+	status = "okay";
+
+	ir-spi@0 {
+		compatible = "ir-spi-led";
+		reg = <0>;
+		spi-max-frequency = <19200000>;
+	};
+};

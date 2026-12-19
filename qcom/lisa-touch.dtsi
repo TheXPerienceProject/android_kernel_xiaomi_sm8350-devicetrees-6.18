@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Xiaomi 11 Lite 5G NE (lisa) touchscreen on SE13 SPI (Goodix GT9897T).
+ * Wired to mainline goodix_berlin (modules/touch) using 5.4 board pins/supplies.
+ */
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+
+&qupv3_se13_i2c {
+	status = "disabled";
+};
+
+&qupv3_se13_spi {
+	status = "ok";
+
+	touchscreen@0 {
+		compatible = "goodix,gt9897t", "goodix,gt9916";
+		reg = <0>;
+		spi-max-frequency = <6000000>;
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <81 IRQ_TYPE_EDGE_FALLING>;
+		reset-gpios = <&tlmm 105 GPIO_ACTIVE_LOW>;
+
+		avdd-supply = <&L7C>;
+		vddio-supply = <&L2C>;
+
+		touchscreen-size-x = <1080>;
+		touchscreen-size-y = <2400>;
+
+		qcom,display-panels = <&dsi_k9d_36_02_0a_dsc_cmd &dsi_k9d_42_0d_0b_dsc_cmd>;
+	};
+};
