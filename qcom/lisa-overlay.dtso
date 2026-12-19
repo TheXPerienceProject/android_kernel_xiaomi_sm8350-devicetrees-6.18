@@ -25,6 +25,7 @@
 #include "redwood-fastrpc.dtsi"
 #include "redwood-video.dtsi"
 #include "redwood-bt.dtsi"
+#include "lisa-camera.dtsi"
 #include "lisa-fingerprint.dtsi"
 #include "lisa-haptics.dtsi"
 #include "lisa-ir.dtsi"
