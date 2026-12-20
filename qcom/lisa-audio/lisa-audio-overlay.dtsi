@@ -8,7 +8,7 @@
 &yupik_snd {
 	qcom,model = "lahaina-yupikqrd-snd-card";
 	qcom,msm-mi2s-master = <1>, <1>, <1>, <1>, <1>, <1>;
-	qcom,wcn-btfm = <1>;
+	qcom,wcn-btfm = <0>;
 	qcom,mi2s-audio-intf = <1>;
 	qcom,auxpcm-audio-intf = <0>;
 	qcom,ext-disp-audio-rx = <0>;
