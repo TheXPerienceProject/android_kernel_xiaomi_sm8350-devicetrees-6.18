@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0
 
 load("//build/kernel/kleaf:kernel.bzl", "kernel_dtstree")
+load("@rules_devicetree//devicetree:devicetree_library.bzl", "devicetree_library")
+load("@rules_devicetree//devicetree:dtb.bzl", "dtb")
+load("@rules_devicetree//devicetree:dtbo.bzl", "dtbo")
 
 kernel_dtstree(
     name = "msm_dt",
@@ -22,4 +25,55 @@ kernel_dtstree(
         ],
     ),
     visibility = ["//visibility:public"],
+)
+
+devicetree_library(
+    name = "sm8350_dt_headers",
+    hdrs = glob([
+        "qcom/**/*.dtsi",
+        "qcom/**/*.h",
+        "bindings/**/*",
+    ]),
+    includes = [
+        ".",
+        "bindings",
+        "qcom",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//vendor/xiaomi/sm8350-kernel:dtc_includes_aarch64"],
+)
+
+_SM8350_DTCOPTS = [
+    "-@",
+    "-Wno-unit_address_vs_reg",
+    "-Wno-avoid_unnecessary_addr_size",
+    "-Wno-alias_paths",
+    "-Wno-graph_child_address",
+    "-Wno-interrupt_provider",
+    "-Wno-reg_format",
+    "-Wno-ranges_format",
+]
+
+dtb(
+    name = "yupik_dtb",
+    srcs = ["qcom/yupik.dts"],
+    dtcopts = _SM8350_DTCOPTS,
+    visibility = ["//visibility:public"],
+    deps = [":sm8350_dt_headers"],
+)
+
+dtbo(
+    name = "lisa_overlay_dtbo",
+    srcs = ["qcom/lisa-overlay.dtso"],
+    dtcopts = _SM8350_DTCOPTS,
+    visibility = ["//visibility:public"],
+    deps = [":sm8350_dt_headers"],
+)
+
+dtbo(
+    name = "redwood_overlay_dtbo",
+    srcs = ["qcom/redwood-overlay.dtso"],
+    dtcopts = _SM8350_DTCOPTS,
+    visibility = ["//visibility:public"],
+    deps = [":sm8350_dt_headers"],
 )
