@@ -1,6 +1,6 @@
-load("//build/kernel/kleaf:kernel.bzl", "kernel_dtstree")
+# SPDX-License-Identifier: GPL-2.0
 
-exports_files(glob(["qcom/*.config"]))
+load("//build/kernel/kleaf:kernel.bzl", "kernel_dtstree")
 
 kernel_dtstree(
     name = "msm_dt",
@@ -20,6 +20,6 @@ kernel_dtstree(
             "**/*.bazel",
             "**/*.bzl",
         ],
-    ) + ["//common:kernel_aarch64_sources"],
+    ),
     visibility = ["//visibility:public"],
 )
