@@ -1684,12 +1684,8 @@
 	};
 };
 
-/* redwood sensors */
+/* lisa sensors */
 
-
-&pm8008i {
-	vdd_l6-supply = <&S1B>;
-};
 
 &pm8008j {
 	status = "disabled";
@@ -1698,12 +1694,6 @@
 &L2I {
 	regulator-min-microvolt = <1200000>;
 	regulator-max-microvolt = <1200000>;
-	qcom,min-dropout-voltage = <24000>;
-};
-
-&L6I {
-	regulator-min-microvolt = <1800000>;
-	regulator-max-microvolt = <1800000>;
 	qcom,min-dropout-voltage = <24000>;
 };
 
@@ -1969,7 +1959,7 @@
 		cam_vio-supply = <&L5I>;
 		cam_vdig-supply = <&L1I>;
 		cam_vana-supply = <&L6I>;
-		cam_vaf_supply = <&L3I>;
+		cam_vaf-supply = <&L3I>;
 
 		cam_clk-supply = <&cam_cc_titan_top_gdsc>;
 		cam_bob-supply = <&BOB>;
