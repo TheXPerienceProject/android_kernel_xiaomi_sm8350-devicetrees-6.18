@@ -78,6 +78,10 @@
 	qcom,rproc-handle = <&adsp_pas>;
 };
 
+&cdc_sec_mi2s_gpios {
+	status = "disabled";
+};
+
 &soc {
 	adsp_notify: qcom,msm-adsp-notify {
 		compatible = "qcom,adsp-notify";
