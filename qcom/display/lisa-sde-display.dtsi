@@ -62,6 +62,7 @@
 			qcom,supply-max-voltage = <3000000>;
 			qcom,supply-enable-load = <10000>;
 			qcom,supply-disable-load = <0>;
+			qcom,supply-post-on-sleep = <5>;
 		};
 	};
 
@@ -145,8 +146,6 @@
 
 	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 	qcom,mdss-dsi-clk-strength = <0xFF>;
-	qcom,mdss-dsi-dma-schedule-line = <1>;
-	qcom,mdss-dsi-dma-schedule-window = <50>;
 
 	qcom,mdss-dsi-display-timings {
 		/* 60 Hz */
